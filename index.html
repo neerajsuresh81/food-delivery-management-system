@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Delivery - Swiggy Style</title>
+  <style>
+    /* Body & Header */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff8f0;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #fc8019;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Food Delivery Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #fc8019;
+      margin: 20px 0;
+    }
+    .truck {
+      display: inline-block;
+      margin-right: 10px;
+      animation: moveTruck 1s infinite alternate;
+    }
+    @keyframes moveTruck {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+      100% { transform: translateX(0); }
+    }
+    .text {
+      animation: colorChange 2s infinite alternate;
+    }
+    @keyframes colorChange {
+      0% { color: #fc8019; }
+      50% { color: #ff9933; }
+      100% { color: #fc8019; }
+    }
+
+    /* Spotify-style Logo (optional for branding) */
+    .spotify-logo {
+      margin: 20px auto;
+      width: 80px;
+      height: 80px;
+    }
+    .circle {
+      background: #1DB954;
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wave {
+      width: 60%;
+      height: 4px;
+      background: white;
+      border-radius: 2px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: pulse 1.5s infinite;
+    }
+    .wave1 { top: 28%; animation-delay: 0s; }
+    .wave2 { top: 44%; animation-delay: 0.2s; }
+    .wave3 { top: 60%; animation-delay: 0.4s; }
+    @keyframes pulse {
+      0% { width: 50%; opacity: 0.5; }
+      50% { width: 70%; opacity: 1; }
+      100% { width: 50%; opacity: 0.5; }
+    }
+
+    /* Container & Forms */
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 20px auto 50px auto;
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #fc8019;
+      margin-bottom: 15px;
+    }
+    form input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    form button {
+      width: 100%;
+      padding: 14px;
+      background: #fc8019;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    form button:hover {
+      background: #ff9933;
+    }
+    hr {
+      margin: 30px 0;
+      border: 0;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <header>Food Delivery</header>
+
+  <!-- Animated Logo -->
+  <div class="logo">
+    <span class="truck">🚚</span>
+    <span class="text">Food Delivery</span>
+  </div>
+
+  <!-- Optional Spotify-style circle -->
+  <div class="spotify-logo">
+    <div class="circle">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+      <div class="wave wave3"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Add User -->
+    <h2>Add User</h2>
+    <form id="userForm">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="text" id="phone" placeholder="Phone" required>
+      <input type="text" id="address" placeholder="Address" required>
+      <button type="submit">Add User</button>
+    </form>
+
+    <hr>
+
+    <!-- Add Restaurant -->
+    <h2>Add Restaurant</h2>
+    <form id="restaurantForm">
+      <input type="text" id="rname" placeholder="Restaurant Name" required>
+      <input type="text" id="rlocation" placeholder="Location" required>
+      <input type="number" id="rrating" placeholder="Rating (0-5)" step="0.1" required>
+      <button type="submit">Add Restaurant</button>
+    </form>
+
+    <hr>
+
+    <!-- Add Order -->
+    <h2>Add Order</h2>
+    <form id="orderForm">
+      <input type="text" id="ouser" placeholder="User Name" required>
+      <input type="text" id="orestaurant" placeholder="Restaurant Name" required>
+      <input type="number" id="ototal" placeholder="Total Amount" required>
+      <input type="text" id="ostatus" placeholder="Status (Delivered / Pending)" required>
+      <button type="submit">Add Order</button>
+    </form>
+  </div>
+
+  <script>
+    // Add User
+    document.getElementById("userForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value
+      };
+      const res = await fetch("/addUser", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      alert(await res.text());
+      document.getElementById("userForm").reset();
+    });
+
+    // Add Restaurant
+    document.getElementById("restaurantForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("rname").value,
+        location: document.getElementById("rlocation").value,
+        rating: parseFloat(document.getElementById("rrating").value)
+      };
+      const res = await fetch("/addRestaurant", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      alert(await res.text());
+      document.getElementById("restaurantForm").reset();
+    });
+
+    // Add Order
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        user: document.getElementById("ouser").value,
+        restaurant: document.getElementById("orestaurant").value,
+        total: parseFloat(document.getElementById("ototal").value),
+        status: document.getElementById("ostatus").value
+      };
+      const res = await fetch("/addOrder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      alert(await res.text());
+      document.getElementById("orderForm").reset();
+    });
+  </script>
+</body>
+</html>
