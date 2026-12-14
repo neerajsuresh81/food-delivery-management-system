@@ -1,4 +1,12 @@
+
 {
+  "name": "food-delivery-management-system",
+  "version": "1.0.0",
+  "description": "A food delivery management system using Node.js, Express and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
     "express": "^5.2.1",
     "mongoose": "^9.3.3"
